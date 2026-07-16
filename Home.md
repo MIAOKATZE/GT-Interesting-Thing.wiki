@@ -1,1 +1,192 @@
-Welcome to the GT-Interesting-Thing wiki!
+# GT-Interesting-Thing Wiki
+
+> 欢迎来到 **GT-Interesting-Thing**（简称 **GTIT**）Wiki。本 Wiki 是面向用户的扩展 README，侧重功能说明与参数细节，必要时提供架构信息供快速预览。
+
+---
+
+## 模组简介
+
+**GT-Interesting-Thing（GTIT）** 是一款 **GTNH（GregTech: New Horizons）** 整合包扩展模组，由玩家社区开发，**非官方模组**。
+
+GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模块是 **猫猫售货机 V2**（Neko Vending Machine V2），玩家通过完成 BetterQuesting 任务获取猫猫币，再到售货机中兑换物品。模组还提供了戒指系统、浮空核心、新手礼包、InfinityCell 无限存储元件、机器静音系统等配套功能。
+
+> ⚠️ **非官方提示**：本模组不属于 GTNH 官方推荐模组列表，使用前请确认你的整合包作者是否允许引入。本模组以 GTNH 2.9.0+ 为适配基准，向下兼容性不做保证。
+
+---
+
+## 版本适用矩阵
+
+| 项目 | 版本 | 说明 |
+|------|------|------|
+| **GTIT 当前版本** | `v1.6.34` | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
+| **GTNH 整合包** | `2.9.0+` | 必须为 2.9.0 及以上版本，2.8.x 不再适配 |
+| **GregTech5Unofficial** | `5.09.54.20`（beta-2） | GTIT 依赖的 MTE 基类与 MaterialRegistry 接口来源 |
+| **Minecraft** | `1.7.10` | 标准 GTNH 运行环境 |
+| **Forge** | `1.7.10-10.13.4.1614`（GTNH 推荐） | GTNH 标准 Forge 版本 |
+| **Java** | `Java 8+`（推荐 Java 21 通过 Angelica 启动） | 与 GTNH 一致 |
+
+### 硬依赖
+
+| 依赖 | 用途 | 加载顺序约束 |
+|------|------|-------------|
+| `gregtech` | MTE 基类、MaterialRegistry、OreDict 统一 | `@Mod(required-before:gregtech)` 保证 GTIT preInit 早于 GT preInit |
+| `Baubles-Expanded` | 戒指栏扩展（2 → 10 槽位） | preInit 阶段调用 `tryAssignSlotsUpToMinimum("ring", 10)` |
+| `VendingMachine` | 仅 `VendingMachineBlocks.casingBlock` 与 `MTEVendingUplinkHatch`（轻度依赖） | 懒加载避免 `<clinit>` 跨 mod 时序冲突 |
+| `AppliedEnergistics2`（GTNH） | InfinityCell 注册、猫猫机 ME Uplink 连接 | postInit 阶段注册 `ICellHandler` |
+| `BetterQuesting`（GTNH） | 猫猫币获取来源、交易 BQ 锁定 | `@Optional.Method(modid="betterquesting")` |
+| `GTNHLib` | 团队数据 API（TeamManager / TeamDataRegistry） | init 阶段注册 `NekoTeamData` |
+
+---
+
+## 模块速览
+
+| 模块 | 一句话简介 | 关键物品/方块 | Wiki 页面 |
+|------|-----------|--------------|----------|
+| 🐱 **猫猫售货机 V2** | 通过 BQ 完成获取猫猫币、兑换物品的多方块机器 | Neko Vending Machine V2（metaID=14610） | [Neko-Vending-Machine](Neko-Vending-Machine.md) |
+| 💰 **交易系统** | 独立交易数据库、团队钱包、BQ 条件锁定 | NekoTradeDatabase / NekoWallet | [NekoVM-Trades](NekoVM-Trades.md) |
+| 🖥️ **界面与标签页** | 5 个默认标签页、搜索/排序/收藏、动态显示 | NekoVMGuiV2 | [NekoVM-GUI](NekoVM-GUI.md) |
+| 🔒 **BQ 集成与冷却** | 任务完成解锁交易、冷却时间团队播报 | NekoBqBridge / NekoNotificationScheduler | [NekoVM-BQ-and-Cooldown](NekoVM-BQ-and-Cooldown.md) |
+| ⚙️ **配置文件** | 4 个 JSON 配置文件，支持热重载 | `config/gtit/*.json` | [NekoVM-Config](NekoVM-Config.md) |
+| 💍 **戒指系统** | 8 枚功能戒指，扩展 Baubles 栏到 10 槽 | RingDistantGrasp 等 8 个子类 | [Rings](Rings.md) |
+| ☁️ **浮空核心** | 创造飞行（饥饿/电力消耗）、探矿核心 | FloatCore / ElectricFloatCore / TelekinesisOreScannerCore | [Float-Cores](Float-Cores.md) |
+| 🎁 **新手礼包** | 首次登录发放宝箱，必中 + 随机物品 | StarterGift | [Starter-Gift](Starter-Gift.md) |
+| 📦 **InfinityCell** | AE2 无限存储元件（物品版/流体版） | ItemInfinityStorageCell / ItemInfinityStorageFluidCell | [Infinity-Cell](Infinity-Cell.md) |
+| 🔇 **静音系统** | GT5 机器工作音静音，含额外静音锅炉/管道 | MuteConfig + 6 个 Mixin | [Sound-Mute](Sound-Mute.md) |
+| 🛠️ **指令系统** | `/gtit gift` 与 `/gtit nekovm` 两个子命令组 | GTITGiftCommand | [Commands](Commands.md) |
+
+---
+
+## 快速导航（按身份分组）
+
+### 🎮 普通玩家
+
+如果你只想在服务器/整合包中游玩，按以下顺序阅读：
+
+1. **[安装与兼容](Installation-and-Compatibility.md)** — 把 jar 放对位置就行
+2. **[新手礼包](Starter-Gift.md)** — 第一次进服会自动获得什么
+3. **[猫猫售货机总览](Neko-Vending-Machine.md)** — 怎么造一台售货机
+4. **[交易系统](NekoVM-Trades.md)** — 怎么用猫猫币换东西
+5. **[界面与标签页](NekoVM-GUI.md)** — 售货机 GUI 怎么操作
+6. **[戒指系统](Rings.md)** — 8 枚戒指都有什么效果
+7. **[浮空核心](Float-Cores.md)** — 飞行饰品怎么用
+8. **[FAQ](FAQ.md)** — 遇到问题先看这里
+
+### 🛡️ OP / 服主
+
+如果你要管理服务器上的 GTIT 配置，重点关注：
+
+1. **[安装与兼容](Installation-and-Compatibility.md)** — 服务端配置
+2. **[指令系统](Commands.md)** — `/gtit gift` 与 `/gtit nekovm` 全套指令
+3. **[配置文件详解](NekoVM-Config.md)** — 4 个 JSON 配置文件的字段说明
+4. **[BQ 集成与冷却](NekoVM-BQ-and-Cooldown.md)** — 如何用 BQ 任务锁定交易
+5. **[新手礼包](Starter-Gift.md)** — 如何修改必中/随机物品、重置玩家领取状态
+6. **[静音系统](Sound-Mute.md)** — 减轻服务器玩家机器噪音困扰
+7. **[FAQ](FAQ.md)** — 常见运维问题
+
+### 📦 整合包作者
+
+如果你要把 GTIT 加入自己的整合包，重点关注：
+
+1. **[安装与兼容](Installation-and-Compatibility.md)** — 依赖检查、加载顺序
+2. **[架构预览](Architecture-Overview.md)** — 包结构、Mixin 清单、数据流（开发向）
+3. **[配置文件详解](NekoVM-Config.md)** — 默认配置与定制
+4. **[交易系统](NekoVM-Trades.md)** — 如何设计交易条目
+5. **[BQ 集成与冷却](NekoVM-BQ-and-Cooldown.md)** — 与 BQ 任务联动
+6. **[InfinityCell](Infinity-Cell.md)** — 是否引入（影响 AE2 经济）
+7. **[指令系统](Commands.md)** — 自动化脚本可调用的指令
+
+---
+
+## 完整文档目录
+
+共 **15 篇** Wiki 文档，按阅读顺序排列：
+
+| # | 文档 | 内容定位 |
+|---|------|---------|
+| 1 | **Home.md**（本页） | 首页导航 |
+| 2 | [Installation-and-Compatibility.md](Installation-and-Compatibility.md) | 安装步骤、依赖矩阵、加载顺序、与 GTNH 子模组兼容性 |
+| 3 | [Neko-Vending-Machine.md](Neko-Vending-Machine.md) | 售货机方块、多方块结构、合成配方、激活条件 |
+| 4 | [NekoVM-Trades.md](NekoVM-Trades.md) | 交易条目模型、猫猫币/闪烁猫猫币、钱包（个人/团队）、配置示例 |
+| 5 | [NekoVM-GUI.md](NekoVM-GUI.md) | GUI 布局、5 标签页、搜索/排序/收藏、ME Uplink 连接、BGM |
+| 6 | [NekoVM-BQ-and-Cooldown.md](NekoVM-BQ-and-Cooldown.md) | BQ 任务解锁、冷却时间、团队播报、收藏追踪 |
+| 7 | [NekoVM-Config.md](NekoVM-Config.md) | `nekovm_trades.json` / `nekovm_pages.json` / `gift_config.json` / `gtit_mute.json` 字段详解 |
+| 8 | [Rings.md](Rings.md) | 8 枚戒指效果、叠加规则、Baubles 栏扩展 |
+| 9 | [Float-Cores.md](Float-Cores.md) | 浮空核心 / 电力浮空核心 / 念力共振探矿核心 |
+| 10 | [Starter-Gift.md](Starter-Gift.md) | 新手宝箱、登录发放、配置修改、领取状态重置 |
+| 11 | [Infinity-Cell.md](Infinity-Cell.md) | 物品/流体无限存储元件、参数、外部化存储机制 |
+| 12 | [Sound-Mute.md](Sound-Mute.md) | 静音配置、机器覆盖范围、Mixin 行为 |
+| 13 | [Commands.md](Commands.md) | `/gtit gift` / `/gtit nekovm` 子命令、Tab 补全 |
+| 14 | [Architecture-Overview.md](Architecture-Overview.md) | 包结构、关键类索引、Mixin 清单、数据流（开发向，给 agent 读） |
+| 15 | [FAQ.md](FAQ.md) | 常见问题与故障排查 |
+
+---
+
+## 参考资源链接
+
+### 模组内部资源
+
+| 资源 | 路径 | 用途 |
+|------|------|------|
+| 模组源码 | `src/main/java/com/miaokatze/gtit/` | 主源码目录 |
+| Mixin 源码 | `src/mixin/java/com/miaokatze/gtit/mixin/` | Mixin 实现 |
+| 资源文件 | `src/main/resources/assets/gtit/` | 材质、语言文件、声音 |
+| Mixin 配置 | `src/main/resources/mixins.gtit.json` | Mixin 注册表 |
+| 模组元数据 | `src/main/resources/mcmod.info` | 模组依赖声明 |
+
+### 项目内开发文档
+
+| 文档 | 路径 | 内容 |
+|------|------|------|
+| 模块总结 | `plan/sum/00_VM_Original_sum.md` ~ `13_MDK_Fix_sum.md` | 各模块开发细节总结（v1.6.35 核查修正） |
+| 可复用方法签名 | `plan/method/方法类群.md` | 跨模块复用的通用方法签名 |
+| 版本变更目录 | `plan/UpdateCatalog/1.5.13.md` ~ `1.6.34.md` | 每个版本的变更说明 |
+| MDK 修复调研 | `plan/MDK_FIX.md` | 基准 MDK 配置问题与修复方案 |
+| Workflow 记录 | `plan/workflow/v*.md` | 跨会话状态记录 |
+
+### 外部参考库
+
+| 库 | 本地路径 | 用途 |
+|----|---------|------|
+| GT5-Unofficial | `D:\CodeMIAO\Source_Code_Reference_Collection\GT5-Unofficial-5.09.54.20` | GT5U 源码参考（beta-2，以此为准） |
+| Nuclear-Control-2 | `D:\CodeMIAO\Source_Code_Reference_Collection\Nuclear-Control-2.7.10` | GTNH 子模组参考 |
+| Applied-Energistics-2-Unofficial | `D:\CodeMIAO\Source_Code_Reference_Collection\Applied-Energistics-2-Unofficial-rv3-beta-1000-GTNH` | AE2 GTNH 源码参考 |
+| BetterQuesting | `D:\CodeMIAO\Source_Code_Reference_Collection\BetterQuesting-3.8.72-GTNH` | BQ GTNH 源码参考 |
+| BuildCraft | `D:\CodeMIAO\Source_Code_Reference_Collection\BuildCraft-7.1.61` | BuildCraft 源码参考 |
+| GTNHLib | `D:\CodeMIAO\Source_Code_Reference_Collection\GTNHLib-0.11.24` | GTNHLib 团队 API 参考 |
+| OpenModularTurrets | `D:\CodeMIAO\Source_Code_Reference_Collection\OpenModularTurrets-2.4.5` | OT 源码参考 |
+| VendingMachine | `D:\CodeMIAO\Source_Code_Reference_Collection\VendingMachine-0.4.95` | VM 模组源码参考（轻度依赖） |
+
+---
+
+## 版本历史要点
+
+GTIT 经过多个版本迭代，关键里程碑：
+
+| 版本 | 重要变更 |
+|------|---------|
+| `v1.5.x` | 猫猫售货机 V1（继承 VM mod）、新手礼包、戒指系统初版 |
+| `v1.6.0` | 骨架功能（签到/抽奖/成就） |
+| `v1.6.4~1.6.5` | V2 主题冲突修复、材质修复 |
+| `v1.6.6~1.6.9` | V2 完整 GUI 重构、outputBuffer 队列架构 |
+| `v1.6.19` | V1 代码彻底删除，V2 独立运行 |
+| `v1.6.20` | metaID 继承、配方改为无序合成 |
+| `v1.6.21~1.6.23` | ME Uplink 连接功能、粒子动画 |
+| `v1.6.24~1.6.29` | ME 粒子动画 5 次迭代修复与优化 |
+| `v1.6.28` | 物品下落时序分档 + 冷却完毕团队播报 |
+| `v1.6.30` | MDK 基准修复（根因 A/C/E/F） |
+| `v1.6.33` | 方案 D：NEKO_STRUCTURE_DEFINITION 懒加载 |
+| `v1.6.34` | **方案 B3**：`required-before:gregtech` + `sAfterGTPreload` + 懒加载，与 GTSR/GTSWN 对齐（当前版本） |
+
+> 完整版本历史见 `plan/UpdateCatalog/` 目录下对应版本号的 md 文件。
+
+---
+
+## 反馈与贡献
+
+- 发现 Bug 或有功能建议：请通过 GTNH 社区渠道反馈
+- 开发者文档：参考 [Architecture-Overview.md](Architecture-Overview.md) 与 `plan/sum/` 目录
+- 本 Wiki 由 agent 维护，数值以代码核查为准（v1.6.34）
+
+---
+
+*最后更新：v1.6.34 · 文档核查基准：v1.6.35 核查修正*
