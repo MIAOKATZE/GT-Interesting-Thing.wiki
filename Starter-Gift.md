@@ -157,16 +157,30 @@
 
 - 恢复默认配置（必中物品 + 随机池 + 抽取数）。
 
-### 6.4 `/gtit gift claimreset`
+### 6.4 `/gtit gift claimlist`
+
+```
+/gtit gift claimlist
+```
+
+- 列出所有**已领取**新手礼包的玩家（含在线 + 离线），支持控制台执行。
+- **在线玩家**：遍历内存 NBT（`EntityPlayer.PERSISTED_NBT_TAG` → `gtit_received_starter_gift`）。
+- **离线玩家**：扫描 `playerdata/*.dat`（路径 `.dat 根 → ForgeData → PlayerPersisted → gtit_received_starter_gift`），通过 `usercache.json` 反查玩家名，查不到则显示 UUID。
+- 输出分组显示在线 / 离线人数与名单，并给出合计。
+- 用途：重置前先查看当前有哪些玩家已领取，便于精准 `claimreset`。
+
+### 6.5 `/gtit gift claimreset`
 
 ```
 /gtit gift claimreset [all|玩家名]
 ```
 
 - 重置玩家领取状态（清空 `gtit_received_starter_gift` 标志），使其下次登录可再次领取。
-- `all`：重置所有在线玩家。
-- `<玩家名>`：重置指定玩家（**支持离线玩家**，通过 UUID 查询）。
+- `all`：重置**所有**玩家（在线走内存 NBT，离线扫描 `.dat` 文件），并反馈在线 / 离线各自重置人数。
+- `<玩家名>`：重置指定玩家，**真正支持离线玩家**（通过 `usercache.json` 查 UUID，回退扫描 `.dat`）。
 - **支持控制台执行**（不仅是玩家）。
+
+> ✅ **v1.7.35 离线修复**：此前 `claimreset` 对离线玩家实际无效——离线代码直接在 `.dat` 根 NBT 上查找 `PlayerPersisted`，但该键实际位于 `ForgeData` 子标签下，故永远命中失败。现已修正为 `ForgeData → PlayerPersisted` 正确路径，离线玩家可真正被重置。
 
 ---
 
