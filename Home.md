@@ -8,7 +8,7 @@
 
 **GT-Interesting-Thing（GTIT）** 是一款 **GTNH（GregTech: New Horizons）** 整合包扩展模组，由玩家社区开发，**非官方模组**。
 
-GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模块是 **猫猫售货机 V2**（Neko Vending Machine V2），玩家通过完成 BetterQuesting 任务获取猫猫币，再到售货机中兑换物品。模组还提供了戒指系统、浮空核心、新手礼包、InfinityCell 无限存储元件、机器静音系统等配套功能。
+GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模块是 **猫猫售货机 V2**（Neko Vending Machine V2），玩家通过完成 BetterQuesting 任务获取猫猫币，再到售货机中兑换物品。模组还提供了周目轮回系统、戒指系统、浮空核心、新手礼包、InfinityCell 无限存储元件、机器静音系统等配套功能。
 
 > ⚠️ **非官方提示**：本模组不属于 GTNH 官方推荐模组列表，使用前请确认你的整合包作者是否允许引入。本模组以 GTNH 2.9.0+ 为适配基准，向下兼容性不做保证。
 
@@ -18,7 +18,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 
 | 项目 | 版本 | 说明 |
 |------|------|------|
-| **GTIT 当前版本** | `v1.6.34` | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
+| **GTIT 当前版本** | `v1.8.14`（文档核查基准） | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
 | **GTNH 整合包** | `2.9.0+` | 必须为 2.9.0 及以上版本，2.8.x 不再适配 |
 | **GregTech5Unofficial** | `5.09.54.20`（beta-2） | GTIT 依赖的 MTE 基类与 MaterialRegistry 接口来源 |
 | **Minecraft** | `1.7.10` | 标准 GTNH 运行环境 |
@@ -53,6 +53,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 📦 **InfinityCell** | AE2 无限存储元件（物品版/流体版） | ItemInfinityStorageCell / ItemInfinityStorageFluidCell | [Infinity-Cell](Infinity-Cell.md) |
 | 🔇 **静音系统** | GT5 机器工作音静音，含额外静音锅炉/管道 | MuteConfig + 6 个 Mixin | [Sound-Mute](Sound-Mute.md) |
 | 🛠️ **指令系统** | `/gtit gift` 与 `/gtit nekovm` 两个子命令组 | GTITGiftCommand | [Commands](Commands.md) |
+| 🔌 **整合资产 API** | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单） | NekoTradeIntegrationAPI / LotteryIntegrationAPI | [integration-assets-api](integration-assets-api.md) |
+| 🔁 **周目轮回** | 寄存物品 → 确认轮回 → 升天删档 → 新世界逐件发放奖励（仅单机） | ReincarnationCrystal | [Reincarnation](Reincarnation.md) |
 
 ---
 
@@ -69,7 +71,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 5. **[界面与标签页](NekoVM-GUI.md)** — 售货机 GUI 怎么操作
 6. **[戒指系统](Rings.md)** — 8 枚戒指都有什么效果
 7. **[浮空核心](Float-Cores.md)** — 飞行饰品怎么用
-8. **[FAQ](FAQ.md)** — 遇到问题先看这里
+8. **[周目轮回](Reincarnation.md)** — 寄存、删档开新周目与奖励发放
+9. **[FAQ](FAQ.md)** — 遇到问题先看这里
 
 ### 🛡️ OP / 服主
 
@@ -94,12 +97,14 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 5. **[BQ 集成与冷却](NekoVM-BQ-and-Cooldown.md)** — 与 BQ 任务联动
 6. **[InfinityCell](Infinity-Cell.md)** — 是否引入（影响 AE2 经济）
 7. **[指令系统](Commands.md)** — 自动化脚本可调用的指令
+8. **[整合资产 API](integration-assets-api.md)** — 为三方 mod 注册贸易组/抽奖组资产
+9. **[周目轮回](Reincarnation.md)** — 删档机制提示与任务书"新周目"体验配合
 
 ---
 
 ## 完整文档目录
 
-共 **15 篇** Wiki 文档，按阅读顺序排列：
+共 **17 篇** Wiki 文档，按阅读顺序排列：
 
 | # | 文档 | 内容定位 |
 |---|------|---------|
@@ -113,11 +118,13 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 8 | [Rings.md](Rings.md) | 8 枚戒指效果、叠加规则、Baubles 栏扩展 |
 | 9 | [Float-Cores.md](Float-Cores.md) | 浮空核心 / 电力浮空核心 / 念力共振探矿核心 |
 | 10 | [Starter-Gift.md](Starter-Gift.md) | 新手宝箱、登录发放、配置修改、领取状态重置 |
-| 11 | [Infinity-Cell.md](Infinity-Cell.md) | 物品/流体无限存储元件、参数、外部化存储机制 |
-| 12 | [Sound-Mute.md](Sound-Mute.md) | 静音配置、机器覆盖范围、Mixin 行为 |
-| 13 | [Commands.md](Commands.md) | `/gtit gift` / `/gtit nekovm` 子命令、Tab 补全 |
-| 14 | [Architecture-Overview.md](Architecture-Overview.md) | 包结构、关键类索引、Mixin 清单、数据流（开发向，给 agent 读） |
-| 15 | [FAQ.md](FAQ.md) | 常见问题与故障排查 |
+| 11 | [Reincarnation.md](Reincarnation.md) | 周目轮回：寄存/确认/删档流程、奖励逐件拾取、行与列进度解锁 |
+| 12 | [Infinity-Cell.md](Infinity-Cell.md) | 物品/流体无限存储元件、参数、外部化存储机制 |
+| 13 | [Sound-Mute.md](Sound-Mute.md) | 静音配置、机器覆盖范围、Mixin 行为 |
+| 14 | [Commands.md](Commands.md) | `/gtit gift` / `/gtit nekovm` 子命令、Tab 补全 |
+| 15 | [Architecture-Overview.md](Architecture-Overview.md) | 包结构、关键类索引、Mixin 清单、数据流（开发向，给 agent 读） |
+| 16 | [FAQ.md](FAQ.md) | 常见问题与故障排查 |
+| 17 | [integration-assets-api.md](integration-assets-api.md) | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单三通道） |
 
 ---
 
@@ -175,7 +182,8 @@ GTIT 经过多个版本迭代，关键里程碑：
 | `v1.6.28` | 物品下落时序分档 + 冷却完毕团队播报 |
 | `v1.6.30` | MDK 基准修复（根因 A/C/E/F） |
 | `v1.6.33` | 方案 D：NEKO_STRUCTURE_DEFINITION 懒加载 |
-| `v1.6.34` | **方案 B3**：`required-before:gregtech` + `sAfterGTPreload` + 懒加载，与 GTSR/GTSWN 对齐（当前版本） |
+| `v1.6.34` | **方案 B3**：`required-before:gregtech` + `sAfterGTPreload` + 懒加载，与 GTSR/GTSWN 对齐 |
+| `v1.8.x` | 周目轮回系统持续演进（跨存档奖励、GUI 贴图化、连掷解锁）；`v1.8.13/14` 奖励逐件拾取演出（末段 15% 拾取、末段 20% 停拖尾） |
 
 > 完整版本历史见 `plan/UpdateCatalog/` 目录下对应版本号的 md 文件。
 
@@ -185,8 +193,8 @@ GTIT 经过多个版本迭代，关键里程碑：
 
 - 发现 Bug 或有功能建议：请通过 GTNH 社区渠道反馈
 - 开发者文档：参考 [Architecture-Overview.md](Architecture-Overview.md) 与 `plan/sum/` 目录
-- 本 Wiki 由 agent 维护，数值以代码核查为准（v1.6.34）
+- 本 Wiki 由 agent 维护，数值以代码核查为准（v1.8.14）
 
 ---
 
-*最后更新：v1.6.34 · 文档核查基准：v1.6.35 核查修正*
+*最后更新：v1.8.14 · 文档核查基准：v1.8.14*
