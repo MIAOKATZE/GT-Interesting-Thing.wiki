@@ -15,7 +15,7 @@ com.miaokatze.gtit
 ├── common/
 │   ├── api/enums/             # GTITItemList, MetaTileEntityID
 │   ├── items/
-│   │   ├── infinitycell/      # InfinityCell 全套（13 个类）
+│   │   ├── infinitycell/      # InfinityCell 全套（18 个类）
 │   │   ├── rings/             # BaseRing + 8 个子类
 │   │   ├── FloatCore.java
 │   │   ├── ElectricFloatCore.java
@@ -141,12 +141,16 @@ src/mixin/java/com/miaokatze/gtit/mixin/
 
 | 类 | 路径 | 关键信息 |
 |----|------|---------|
-| `InfinityCellHandler` | `common/items/infinitycell/` | AE2 `ICellHandler` 注册；postInit |
-| `StorageManager` | `common/items/infinitycell/` | `WorldSavedData` 子类；`Map<UUID, DataStorage>`；`serverStarted` 初始化 |
-| `DataStorage` | `common/items/infinitycell/` | 磁盘数据；`IItemList<IAEItemStack>` + `IItemList<IAEFluidStack>` |
+| `InfinityCellHandler` | `common/items/infinitycell/` | AE2 `ICellHandler` 注册；postInit；**同时覆写** `StorageChannel` 版与 `IAEStackType` 版 `getCellInventory`，每通道返回独立实例 |
+| `StorageManager` | `common/items/infinitycell/` | `WorldSavedData` 子类；`Map<String, DataStorage>`，键为 **`uuid#typeId`** 复合；另设"通道未注册"待保留桶；`serverStarted` 初始化 |
+| `DataStorage` | `common/items/infinitycell/` | 单个 (UUID, 通道) 桶；物品/流体走强类型列表并沿用旧 NBT 键，第三方通道走 `IAEStackType` 中立列表 |
+| `InfinityStackTypes` | `common/items/infinitycell/` | `StorageChannel` ↔ `IAEStackType` 换算口 + 已注册通道枚举 |
+| `InfinityTypedCellInventory` / `InfinityTypedCellHandler` | `common/items/infinitycell/` | **通道中立**的库存与 handler（新单元的流体/第三方通道用） |
+| `ItemNekoInfinityStorageUnit` | `common/items/infinitycell/` | 自有多通道「猫猫无限存储单元」，继承物品版以保留分区/升级卡行为 |
+| `LegacyCellReminderScheduler` | `common/items/infinitycell/` | 旧两枚元件每 10 分钟按归属玩家播报所在容器坐标 |
 | `ItemInfinityStorageCell` | `common/items/infinitycell/` | 物品版；总字节 `Integer.MAX_VALUE`；每类型 1 字节；空闲 1 AE/t；2 升级卡槽 |
 | `ItemInfinityStorageFluidCell` | `common/items/infinitycell/` | 流体版；同上但 0 升级卡槽；黑名单 null 流体 |
-| `IInfinityCellItem` | `common/items/infinitycell/` | 物品接口；`getInventoryHandler()` / `getChannel()` |
+| `IInfinityCellItem` | `common/items/infinitycell/` | 物品接口；`getInventoryHandler()` / `getChannel()` + default `getSupportedStackTypes()` / 带 `IAEStackType` 的 `getInventoryHandler` |
 | `ITCellInventory` / `ITFluidCellInventory` | `common/items/infinitycell/` | 库存接口（自定义，替代 AE2FC） |
 | `InfinityItemStorageCellInventory` / `InfinityFluidStorageCellInventory` | `common/items/infinitycell/` | 库存实现 |
 | `InfinityCellInventoryHandler` / `InfinityFluidCellInventoryHandler` | `common/items/infinitycell/` | ME 网络处理器；反射访问 `myPartitionList` / `internal` |
@@ -484,4 +488,4 @@ GTIT 在 `config/gtit/` 目录下维护 4 个 JSON 配置文件：
 
 ---
 
-*最后更新：v1.6.34 · 文档核查基准：v1.6.35 核查修正*
+*最后更新：v1.6.34 · 文档核查基准：v1.6.35 核查修正（InfinityCell 一节按 v1.8.26 重新核查）*

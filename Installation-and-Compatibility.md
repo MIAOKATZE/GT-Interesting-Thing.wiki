@@ -30,12 +30,12 @@
 | **Baubles-Expanded** | 必需 | 戒指栏扩展（2 → 10 槽位），`preInit` 阶段调用 `tryAssignSlotsUpToMinimum("ring", 10)` |
 | **VendingMachine mod** | 必需（轻度依赖） | 猫猫售货机使用其 `VendingMachineBlocks.casingBlock` 与 `MTEVendingUplinkHatch`，懒加载避免 `<clinit>` 跨 mod 时序冲突 |
 | **IC2** | 必需 | 电力浮空核心的电力物品基础（最大 32,000,000 EU、LV 电压等级） |
-| **AE2（rv3-beta-951-GTNH）** | 可选 | InfinityCell 功能、猫猫售货机 ME Uplink 连接 |
+| **AE2（rv3-beta-1050-GTNH）** | 可选 | InfinityCell 功能与多通道槽位登记 mixin、猫猫售货机 ME Uplink 连接 |
 | **BetterQuesting** | 可选 | 猫猫售货机 BQ 任务门控、猫猫币获取来源（`@Optional.Method(modid="betterquesting")`） |
 | **VisualProspecting** | 可选 | 念力共振探矿核心的地图联动（未安装时使用会失败并提示玩家安装） |
 
 > 📌 **可选依赖缺失行为**：
-> - **AE2 未安装**：InfinityCell 不注册（`ICellHandler` 注册在 postInit），猫猫售货机的 ME Uplink 仓门不可用，GUI 中 ME 输出模式开关折叠隐藏。
+> - **AE2 未安装**：InfinityCell 不注册（`ICellHandler` 注册在 postInit），三枚 AE2 mixin 由 `@LateMixin` 条件施加自动跳过（`getMixins` 收到的是 **FML modId `appliedenergistics2`**，不是包名 `appeng`），旧元件迁移提醒调度器也不注册；猫猫售货机的 ME Uplink 仓门不可用，GUI 中 ME 输出模式开关折叠隐藏。
 > - **BetterQuesting 未安装**：BQ 任务门控失效（`@Optional.Method` 不触发），所有交易默认通过 BQ 检查（安全回退，返回 `true`）。
 > - **VisualProspecting 未安装**：探矿核心无法扫描，使用时提示玩家安装。
 
@@ -158,9 +158,10 @@ GTIT 在历史版本中修复了多个兼容性问题，用户侧表现为"装�
 **排查步骤**：
 
 1. **确认 AE2 已安装**：InfinityCell 的 `ICellHandler` 注册在 postInit 阶段，依赖 AE2 API。AE2 未安装时 InfinityCell 不注册。
-2. **检查 AE2 版本**：必须为 `rv3-beta-951-GTNH` 及以上。
-3. **检查反射依赖**：InfinityCell 通过反射访问 AE2 内部字段（`myPartitionList` / `internal`），AE2 版本升级时需重新核查字段存在性。
-4. **流体版限制**：流体版未实现 `IStorageCell` 接口，通过 `ICellHandler` 注册绕过，部分 AE2 标准流程不适用。
+2. **检查 AE2 版本**：编译钉版为 `rv3-beta-1050-GTNH`。
+3. **检查多通道 mixin 是否施加**：启动日志需有 `[gtit] LateMixin 引导命中：ae2Present=true，施加 [ae2.MixinTileDrive, ae2.MixinTileChest, ae2.MixinTileIOPort]`。AE2 原生对同一元件槽只登记**第一个非 null 通道**即 `break`，缺这三枚时新单元只会工作在一个通道上。
+4. **检查反射依赖**：InfinityCell 通过反射访问 AE2 内部字段（`myPartitionList` / `internal`），AE2 版本升级时需重新核查字段存在性。
+5. **旧流体版限制**：`[OLD]` 流体版未实现 `IStorageCell` 接口，通过 `ICellHandler` 注册绕过，部分 AE2 标准流程不适用。
 
 ### 5.5 BQ 任务门控不生效？
 
@@ -211,4 +212,4 @@ GTIT 在 `config/gtit/` 目录下维护 4 个 JSON 配置文件，首次启动�
 
 ---
 
-*最后更新：v1.6.34 · 数值核查基准：v1.6.35 核查修正*
+*最后更新：v1.6.34 · 数值核查基准：v1.6.35 核查修正（InfinityCell 一节按 v1.8.26 重新核查）*

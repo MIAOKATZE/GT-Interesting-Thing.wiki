@@ -59,11 +59,12 @@
 **详细排查**：
 
 1. InfinityCell 的 `ICellHandler` 注册在 postInit 阶段，**AE2 未安装时 InfinityCell 不注册**。
-2. 确认 AE2 版本为 `rv3-beta-951-GTNH` 及以上。
-3. InfinityCell 通过反射访问 AE2 内部字段（`myPartitionList` / `internal`），AE2 版本升级时需重新核查字段存在性。
-4. **流体版限制**：流体版未实现 `IStorageCell` 接口，通过 `ICellHandler` 注册绕过，部分 AE2 标准流程不适用。
+2. 确认 AE2 版本为 `rv3-beta-1050-GTNH`（编译钉版）。
+3. 多通道「猫猫无限存储单元」依赖三枚**条件施加 mixin** 补 AE2 的槽位登记（AE2 原生对同一元件槽只登记第一个非 null 通道即 `break`）。启动日志应出现 `[gtit] LateMixin 引导命中：ae2Present=true，施加 [ae2.MixinTileDrive, ae2.MixinTileChest, ae2.MixinTileIOPort]` —— 没有这行说明 AE2 未加载或条件施加未命中。
+4. InfinityCell 通过反射访问 AE2 内部字段（`myPartitionList` / `internal`），AE2 版本升级时需重新核查字段存在性。
+5. **旧流体版限制**：`[OLD]` 流体版未实现 `IStorageCell`，通过 `ICellHandler` 注册绕过，部分 AE2 标准流程不适用。
 
-详见 [InfinityCell](Infinity-Cell.md#5-已知限制)。
+详见 [InfinityCell](Infinity-Cell.md#6-已知限制与未闭环项)。
 
 ---
 
@@ -215,13 +216,14 @@
 
 **详细说明**：
 
-| 参数 | 物品版 | 流体版 |
-|------|--------|--------|
-| **空闲功耗** | `1 AE/t` | `1 AE/t` |
-| **总字节** | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` |
-| **每类型字节** | `1` | `1` |
-| **总类型数** | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` |
-| **升级卡槽** | `2` | `0` |
+| 参数 | 猫猫无限存储单元 | 物品版 `[OLD]` | 流体版 `[OLD]` |
+|------|------|--------|--------|
+| **空闲功耗** | `1 AE/t`（多通道仍只按原生首通道计一次） | `1 AE/t` | `1 AE/t` |
+| **总字节** | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` |
+| **每类型字节** | `1` | `1` | `1` |
+| **总类型数** | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` | `Integer.MAX_VALUE` |
+| **升级卡槽** | `2`（物品通道沿用父类） | `2` | `0` |
+| **通道** | 物品 + 流体 + 运行时已注册的第三方通道（源质等） | 仅物品 | 仅流体 |
 
 > ⚠️ **数值勘误**：空闲功耗为 **1 AE/t**，非旧文档误传的 2000 AE/t。请以本文档为准（v1.6.35 核查修正）。
 
@@ -229,7 +231,7 @@
 
 ---
 
-### Q4.2：为什么没有合成配方？
+### Q4.2：旧元件怎么迁移到新单元？
 
 **A**：当前未添加，需后续版本补充。
 
@@ -408,4 +410,4 @@
 
 ---
 
-*最后更新：v1.6.34 · 数值核查基准：v1.6.35 核查修正*
+*最后更新：v1.6.34 · 数值核查基准：v1.6.35 核查修正（InfinityCell 一节按 v1.8.26 重新核查）*

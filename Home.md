@@ -8,7 +8,7 @@
 
 **GT-Interesting-Thing（GTIT）** 是一款 **GTNH（GregTech: New Horizons）** 整合包扩展模组，由玩家社区开发，**非官方模组**。
 
-GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模块是 **猫猫售货机 V2**（Neko Vending Machine V2），玩家通过完成 BetterQuesting 任务获取猫猫币，再到售货机中兑换物品。模组还提供了周目轮回系统、戒指系统、浮空核心、新手礼包、InfinityCell 无限存储元件、机器静音系统等配套功能。
+GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模块是 **猫猫售货机 V2**（Neko Vending Machine V2），玩家通过完成 BetterQuesting 任务获取猫猫币，再到售货机中兑换物品。模组还提供了周目轮回系统、戒指系统、浮空核心、新手礼包、InfinityCell 无限存储元件（含自有多通道「猫猫无限存储单元」）、机器静音系统等配套功能。
 
 > ⚠️ **非官方提示**：本模组不属于 GTNH 官方推荐模组列表，使用前请确认你的整合包作者是否允许引入。本模组以 GTNH 2.9.0+ 为适配基准，向下兼容性不做保证。
 
@@ -18,7 +18,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 
 | 项目 | 版本 | 说明 |
 |------|------|------|
-| **GTIT 当前版本** | `v1.8.14`（文档核查基准） | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
+| **GTIT 当前版本** | `v1.8.38`（文档核查基准；★下表 GT5U / AE2 等依赖行的版本矩阵仍是 v1.8.14 期旧读数，未随本轮重核） | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
 | **GTNH 整合包** | `2.9.0+` | 必须为 2.9.0 及以上版本，2.8.x 不再适配 |
 | **GregTech5Unofficial** | `5.09.54.20`（beta-2） | GTIT 依赖的 MTE 基类与 MaterialRegistry 接口来源 |
 | **Minecraft** | `1.7.10` | 标准 GTNH 运行环境 |
@@ -32,7 +32,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | `gregtech` | MTE 基类、MaterialRegistry、OreDict 统一 | `@Mod(required-before:gregtech)` 保证 GTIT preInit 早于 GT preInit |
 | `Baubles-Expanded` | 戒指栏扩展（2 → 10 槽位） | preInit 阶段调用 `tryAssignSlotsUpToMinimum("ring", 10)` |
 | `VendingMachine` | 仅 `VendingMachineBlocks.casingBlock` 与 `MTEVendingUplinkHatch`（轻度依赖） | 懒加载避免 `<clinit>` 跨 mod 时序冲突 |
-| `AppliedEnergistics2`（GTNH） | InfinityCell 注册、猫猫机 ME Uplink 连接 | postInit 阶段注册 `ICellHandler` |
+| `AppliedEnergistics2`（GTNH，rv3-beta-1050-GTNH） | InfinityCell 注册、多通道槽位登记 mixin、猫猫机 ME Uplink 连接 | postInit 注册 `ICellHandler`；`@LateMixin` 条件施加 AE2 mixin |
 | `BetterQuesting`（GTNH） | 猫猫币获取来源、交易 BQ 锁定 | `@Optional.Method(modid="betterquesting")` |
 | `GTNHLib` | 团队数据 API（TeamManager / TeamDataRegistry） | init 阶段注册 `NekoTeamData` |
 
@@ -50,7 +50,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 💍 **戒指系统** | 8 枚功能戒指，扩展 Baubles 栏到 10 槽 | RingDistantGrasp 等 8 个子类 | [Rings](Rings.md) |
 | ☁️ **浮空核心** | 创造飞行（饥饿/电力消耗）、探矿核心 | FloatCore / ElectricFloatCore / TelekinesisOreScannerCore | [Float-Cores](Float-Cores.md) |
 | 🎁 **新手礼包** | 首次登录发放宝箱，必中 + 随机物品 | StarterGift | [Starter-Gift](Starter-Gift.md) |
-| 📦 **InfinityCell** | AE2 无限存储元件（物品版/流体版） | ItemInfinityStorageCell / ItemInfinityStorageFluidCell | [Infinity-Cell](Infinity-Cell.md) |
+| 📦 **InfinityCell** | AE2 无限存储元件：自有多通道「猫猫无限存储单元」+ 两枚 `[OLD]` 旧元件 | ItemNekoInfinityStorageUnit / ItemInfinityStorageCell / ItemInfinityStorageFluidCell | [Infinity-Cell](Infinity-Cell.md) |
+| 👝 **猫猫次元口袋** | 束口袋随身容器：135 格库存 + 18 流体槽 + TC4 蒸馏 + 72 格源质盘 + 跨维度灌仓（内容全在物品 NBT）| ItemNekoDimensionPocket | [Neko-Dimensional-Pocket](Neko-Dimensional-Pocket.md) |
 | 🔇 **静音系统** | GT5 机器工作音静音，含额外静音锅炉/管道 | MuteConfig + 6 个 Mixin | [Sound-Mute](Sound-Mute.md) |
 | 🛠️ **指令系统** | `/gtit gift` 与 `/gtit nekovm` 两个子命令组 | GTITGiftCommand | [Commands](Commands.md) |
 | 🔌 **整合资产 API** | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单） | NekoTradeIntegrationAPI / LotteryIntegrationAPI | [integration-assets-api](integration-assets-api.md) |
@@ -72,7 +73,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 6. **[戒指系统](Rings.md)** — 8 枚戒指都有什么效果
 7. **[浮空核心](Float-Cores.md)** — 飞行饰品怎么用
 8. **[周目轮回](Reincarnation.md)** — 寄存、删档开新周目与奖励发放
-9. **[FAQ](FAQ.md)** — 遇到问题先看这里
+9. **[猫猫次元口袋](Neko-Dimensional-Pocket.md)** — 三个功能键（中键绑定 / alt+左 记忆 / alt+右 阻拦上传）与随身灌仓
+10. **[FAQ](FAQ.md)** — 遇到问题先看这里
 
 ### 🛡️ OP / 服主
 
@@ -84,7 +86,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 4. **[BQ 集成与冷却](NekoVM-BQ-and-Cooldown.md)** — 如何用 BQ 任务锁定交易
 5. **[新手礼包](Starter-Gift.md)** — 如何修改必中/随机物品、重置玩家领取状态
 6. **[静音系统](Sound-Mute.md)** — 减轻服务器玩家机器噪音困扰
-7. **[FAQ](FAQ.md)** — 常见运维问题
+7. **[猫猫次元口袋](Neko-Dimensional-Pocket.md)** — 口袋的通道前置与「只在主手工作」这类玩家咨询高频项
+8. **[FAQ](FAQ.md)** — 常见运维问题
 
 ### 📦 整合包作者
 
@@ -99,12 +102,13 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 7. **[指令系统](Commands.md)** — 自动化脚本可调用的指令
 8. **[整合资产 API](integration-assets-api.md)** — 为三方 mod 注册贸易组/抽奖组资产
 9. **[周目轮回](Reincarnation.md)** — 删档机制提示与任务书"新周目"体验配合
+10. **[猫猫次元口袋](Neko-Dimensional-Pocket.md)** — 与无限元件配套；★蒸馏依赖 TC4 在场、源质通道依赖 AE2 容器契约实现
 
 ---
 
 ## 完整文档目录
 
-共 **17 篇** Wiki 文档，按阅读顺序排列：
+共 **18 篇** Wiki 文档，按阅读顺序排列：
 
 | # | 文档 | 内容定位 |
 |---|------|---------|
@@ -119,12 +123,13 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 9 | [Float-Cores.md](Float-Cores.md) | 浮空核心 / 电力浮空核心 / 念力共振探矿核心 |
 | 10 | [Starter-Gift.md](Starter-Gift.md) | 新手宝箱、登录发放、配置修改、领取状态重置 |
 | 11 | [Reincarnation.md](Reincarnation.md) | 周目轮回：寄存/确认/删档流程、奖励逐件拾取、行与列进度解锁 |
-| 12 | [Infinity-Cell.md](Infinity-Cell.md) | 物品/流体无限存储元件、参数、外部化存储机制 |
+| 12 | [Infinity-Cell.md](Infinity-Cell.md) | 多通道「猫猫无限存储单元」+ 两枚 [OLD] 旧元件、参数、(UUID,通道) 外部化存储、AE2 单槽限制与 mixin |
 | 13 | [Sound-Mute.md](Sound-Mute.md) | 静音配置、机器覆盖范围、Mixin 行为 |
 | 14 | [Commands.md](Commands.md) | `/gtit gift` / `/gtit nekovm` 子命令、Tab 补全 |
 | 15 | [Architecture-Overview.md](Architecture-Overview.md) | 包结构、关键类索引、Mixin 清单、数据流（开发向，给 agent 读） |
 | 16 | [FAQ.md](FAQ.md) | 常见问题与故障排查 |
 | 17 | [integration-assets-api.md](integration-assets-api.md) | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单三通道） |
+| 18 | [Neko-Dimensional-Pocket.md](Neko-Dimensional-Pocket.md) | 猫猫次元口袋：三栏布局、三个功能键与角标口径、源质两档粒度（通道 1 点 / 取瓶 8 点）、256 与 64 的两条常量、放置即配置、常驻文字像素账（两档字号）、★Shift 只搬一格、★流体出格单向门、★元件+维度在右栏常驻行、★左段 112×96（按钮压底 + 说明块 60px） |
 
 ---
 
@@ -197,4 +202,4 @@ GTIT 经过多个版本迭代，关键里程碑：
 
 ---
 
-*最后更新：v1.8.14 · 文档核查基准：v1.8.14*
+*最后更新：v1.8.14 · 文档核查基准：v1.8.14（InfinityCell 一节已按 v1.8.26 重新核查，其余页面基准未变）*
