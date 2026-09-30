@@ -18,7 +18,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 
 | 项目 | 版本 | 说明 |
 |------|------|------|
-| **GTIT 当前版本** | `v1.8.38`（文档核查基准；★下表 GT5U / AE2 等依赖行的版本矩阵仍是 v1.8.14 期旧读数，未随本轮重核） | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
+| **GTIT 当前版本** | `v1.8.45`（文档核查基准；★R100 已发号——六项需求八片落地：插件面板 UI 整改（文字 0.8 档 / 排版修正 / 描述悬浮化）/ 通道频率档位可调（默认 5s，1~600s 档）+ 免开背包自动恢复 + 保守跳过 + 开启即首批 / 魔法使插件 Tooltip 十行全功能 / 口袋 Tooltip 描述三行化 / 全 mod 品牌尾行（GTSR 同款）/ common→gui import 归零双桥解耦；用例 243→254、lang 410→424、三条翻案入台账 §R100；★交付态 = **待实机验收**（检查表 §二十四 Z-1..Z-8 全部未做，历史 W/X/Y 挂账仍在）；★下表 GT5U / AE2 等依赖行的版本矩阵仍是 v1.8.14 期旧读数，未随本轮重核） | 方案 B3（`required-before:gregtech` + `sAfterGTPreload` + 懒加载），与 GTSR / GTSWN 对齐 |
+| ★R96 交付态 | `gradle.properties:7` 已进 **1.8.41**、Tag **`v1.8.41`** 已打（Tag 提交 = HEAD = `b9c61ff`） | ★19 枚 R96 实现片提交落在 `master`（`9540a98` → `0777bda`），加发号提交 `b9c61ff` 共 20 枚；`master` 领先 `origin/master` **28** 枚 ⇒ **仍未 push**；★收束态 = 「**交付待实机验收**」（15 项实机项一项未跑，判据见仓内检查表 §二十）⇒ 本页升级插件与口袋各节按 R96 口径书写。**★无头冒烟结论已闭合（S14c 2026-09-27，取代同日「结论未闭合」的读数）**：TC **在场**与 **缺席**两条启动腿各自跑到 `Done (`、零 crash-report、零 gtit/thaumcraft NCDFE；缺席轮 `fml-server-latest.log:2187` 读得 `LateMixin 引导命中：tcPresent=false，施加 无`，且 `Loading [mixins.gtit.thaum.json]` 恰 0 行 ⇒ 「TC 不在则整 mod 不加载」这一类 S11 原始缺陷已运行期证否。**未闭合的是功能生效面**（启动绿 ≠ 吸晶/护盾/充能真生效，仍全压在那 15 项实机项上）。**★一处读数落差已同批翻新**（主代理执行，取代 S13c 登记的「仍停在 R95 / v1.8.40」）：上一行核查基准与 `plan/_taskpack/verify-pocket.sh` 的四处「本轮号 / 本轮版本」钉值（`:1940`、`:1947`、`:1948`、`:1978`）一并进到 R96 / v1.8.41；★翻新的只是这一族 token，R94/R95 各节自身判据与其覆盖链/原位作废读数未动，详见台账 §R96 ⑭ 第 8 条 |
 | **GTNH 整合包** | `2.9.0+` | 必须为 2.9.0 及以上版本，2.8.x 不再适配 |
 | **GregTech5Unofficial** | `5.09.54.20`（beta-2） | GTIT 依赖的 MTE 基类与 MaterialRegistry 接口来源 |
 | **Minecraft** | `1.7.10` | 标准 GTNH 运行环境 |
@@ -51,7 +52,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | ☁️ **浮空核心** | 创造飞行（饥饿/电力消耗）、探矿核心 | FloatCore / ElectricFloatCore / TelekinesisOreScannerCore | [Float-Cores](Float-Cores.md) |
 | 🎁 **新手礼包** | 首次登录发放宝箱，必中 + 随机物品 | StarterGift | [Starter-Gift](Starter-Gift.md) |
 | 📦 **InfinityCell** | AE2 无限存储元件：自有多通道「猫猫无限存储单元」+ 两枚 `[OLD]` 旧元件 | ItemNekoInfinityStorageUnit / ItemInfinityStorageCell / ItemInfinityStorageFluidCell | [Infinity-Cell](Infinity-Cell.md) |
-| 👝 **猫猫次元口袋** | 束口袋随身容器：135 格库存 + 18 流体槽 + TC4 蒸馏 + 72 格源质盘 + 跨维度灌仓（内容全在物品 NBT）| ItemNekoDimensionPocket | [Neko-Dimensional-Pocket](Neko-Dimensional-Pocket.md) |
+| 👝 **猫猫次元口袋** | 束口袋随身容器：135 格库存（★9 列 × 15 行）+ 18 流体槽 + TC4 蒸馏 + 72 格源质盘 + 跨维度灌仓（内容全在物品 NBT）+ ★R95 五格升级插件 + ★★R96 开关层与配置面板（五型左键开同一面；光泽只表达「有插件开着 ∨ 正在作业」）、20M/**2G** 双轨、堆叠 ×16（★五条手势腿不对称：放得进 1024、取出仍是 64/趟）、磁力三态名单 72 格、通道常开、★第五型改名「魔法使」（1 秒蒸馏 + 六元始各 500 元素容量 + 四模式 + ★六枚条件 mixin 接神秘时代）、★可穿戴 bauble（UNIVERSAL）+ B 键 + 穿戴后潜行空手右击抽液| ItemNekoDimensionPocket | [Neko-Dimensional-Pocket](Neko-Dimensional-Pocket.md) |
 | 🔇 **静音系统** | GT5 机器工作音静音，含额外静音锅炉/管道 | MuteConfig + 6 个 Mixin | [Sound-Mute](Sound-Mute.md) |
 | 🛠️ **指令系统** | `/gtit gift` 与 `/gtit nekovm` 两个子命令组 | GTITGiftCommand | [Commands](Commands.md) |
 | 🔌 **整合资产 API** | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单） | NekoTradeIntegrationAPI / LotteryIntegrationAPI | [integration-assets-api](integration-assets-api.md) |
@@ -86,7 +87,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 4. **[BQ 集成与冷却](NekoVM-BQ-and-Cooldown.md)** — 如何用 BQ 任务锁定交易
 5. **[新手礼包](Starter-Gift.md)** — 如何修改必中/随机物品、重置玩家领取状态
 6. **[静音系统](Sound-Mute.md)** — 减轻服务器玩家机器噪音困扰
-7. **[猫猫次元口袋](Neko-Dimensional-Pocket.md)** — 口袋的通道前置与「只在主手工作」这类玩家咨询高频项
+7. **[猫猫次元口袋](Neko-Dimensional-Pocket.md)** — 口袋的通道前置与「背包任意格都工作（★R95 摘掉主手门控）」「升级插件放入即固化、不可取出」「★★R96：**关掉某一型不退回插件**、★**图标光泽分不出是哪几型**（要看状态必须左键开配置面板）」「★**堆叠 ×16 放得进但取出一趟只有 64**（设计裁定，不是 bug）」「★**没装神秘时代则魔法使接 TC 的三条腿自然不存在**」「★穿戴后落盘位置变成三处（`.dat` / `.baub` / 区块）」这类玩家咨询高频项
 8. **[FAQ](FAQ.md)** — 常见运维问题
 
 ### 📦 整合包作者
@@ -129,7 +130,7 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 15 | [Architecture-Overview.md](Architecture-Overview.md) | 包结构、关键类索引、Mixin 清单、数据流（开发向，给 agent 读） |
 | 16 | [FAQ.md](FAQ.md) | 常见问题与故障排查 |
 | 17 | [integration-assets-api.md](integration-assets-api.md) | 三方 mod 注册贸易组/抽奖组资产（Java 直调 / IMC / jar 清单三通道） |
-| 18 | [Neko-Dimensional-Pocket.md](Neko-Dimensional-Pocket.md) | 猫猫次元口袋：三栏布局、三个功能键与角标口径、源质两档粒度（通道 1 点 / 取瓶 8 点）、256 与 64 的两条常量、放置即配置、常驻文字像素账（两档字号）、★Shift 只搬一格、★流体出格单向门、★元件+维度在右栏常驻行、★左段 112×96（按钮压底 + 说明块 60px） |
+| 18 | [Neko-Dimensional-Pocket.md](Neko-Dimensional-Pocket.md) | 猫猫次元口袋：三栏布局、三个功能键与角标口径、源质两档粒度（通道 1 点 / 取瓶 8 点）、256 与 64 的两条常量、放置即配置、常驻文字像素账（两档字号）、★Shift 只搬一格、★流体出格单向门、★元件+维度在右栏常驻行、★左段 112×96（按钮压底 + 说明块 60px）、★R95 五型升级插件与五效果 + 背包任意格续作、真实槽 225、★★R96 重写：开关层（`upgradesOff` off-mask + 两条关闭守卫）、五型左键共用的配置面板与「光泽分不出型」、20M/**2G**（★撤销 16G 与「超 int 顶收 0」）、堆叠**五条手势腿的逐条定性**（★不承诺全手势 1024）、磁力**三态名单 72 格**、★第五型改名「魔法使」（**1 秒**蒸馏 + 六元始各 500 的元素容量 + 四模式 + ★结晶模式改判「只读不产」的一半）、★六枚条件 mixin 接神秘时代（缺席即不施加）、★可穿戴 bauble + B 键 + 九行被动双挂 + 穿戴抽液 |
 
 ---
 
@@ -142,7 +143,8 @@ GTIT 围绕 GTNH 生态打造了一系列"趣味 + 实用"的内容，核心模�
 | 模组源码 | `src/main/java/com/miaokatze/gtit/` | 主源码目录 |
 | Mixin 源码 | `src/mixin/java/com/miaokatze/gtit/mixin/` | Mixin 实现 |
 | 资源文件 | `src/main/resources/assets/gtit/` | 材质、语言文件、声音 |
-| Mixin 配置 | `src/main/resources/mixins.gtit.json` | Mixin 注册表 |
+| Mixin 配置 | `src/main/resources/mixins.gtit.json` | ★被 jar manifest **无条件施加**的那一份（★手写了 12 条类名：`mixins` 3 + `client` 9） |
+| Mixin 配置（条件） | `src/main/resources/mixins.gtit.ae2.json` / ★`mixins.gtit.thaum.json`（R96 新增） | ★两份都**只声明 package**、类清单住在 loader 的**代码**里（`GtitLateMixinLoader` / `GtitThaumLateMixinLoader`），走 `@LateMixin` 按已加载 mod **条件施加** ⇒ ★神秘时代缺席时 TC 那六枚一条都不注入、也不报错 |
 | 模组元数据 | `src/main/resources/mcmod.info` | 模组依赖声明 |
 
 ### 项目内开发文档
